@@ -1,35 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>neu // 聖奈</title>
+  <title>neu // 聖奈 // lunaru</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <style>
     :root {
-      /* === BRIGHT WUWA / RINASCITA PORCELAIN & GOLD PALETTE === */
-      --bg-base: #eef3fa;
-      --bg-grad-1: #ffffff;
-      --bg-grad-2: #e3eefb;
-      --bg-grad-3: #f9f3e8;
-      --panel-bg: rgba(255, 255, 255, 0.88);
-      --panel-sub: #f6f8fc;
-      --gold: #b89246;
-      --gold-light: #e5d2a4;
-      --gold-tint: rgba(184, 146, 70, 0.12);
-      --azure: #228be6;
-      --azure-border: rgba(34, 139, 230, 0.28);
-      --azure-bg: #f3f9ff;
-      --azure-tint: rgba(34, 139, 230, 0.10);
-      --ink-main: #1d2433;
-      --ink-sub: #5b667d;
-      --danger-border: rgba(214, 51, 86, 0.35);
-      --danger-bg: #fff5f7;
-      --danger-ink: #b82546;
+      /* === KHAKI / OLD NEWSPAPER BEIGE BACKDROP === */
+      --bg-1: #efe5cf;
+      --bg-2: #e3d3b1;
+      --bg-3: #d8c39a;
+
+      /* === BROWN PAPER PANEL & PARCHMENT TONES === */
+      --paper-base: #d6be96;
+      --paper-dark: #c4a678;
+      --paper-light: #e5d2b2;
+      --box-bg: rgba(244, 232, 208, 0.72);
+      --box-hover: rgba(250, 241, 224, 0.92);
+
+      --border-outer: #9c7c54;
+      --border-inner: #b8986e;
+      --rose-accent: #8f375c;
+      --rose-soft: #b56b89;
+      --rose-tint: rgba(143, 55, 92, 0.08);
+
+      --lilac-ink: #573b63;
+      --ink-main: #2c1e28;
+      --ink-sub: #5e4956;
     }
 
     * {
@@ -39,108 +41,82 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'EB Garamond', Georgia, serif;
       color: var(--ink-main);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 28px 16px;
+      padding: 36px 16px;
       background:
-        radial-gradient(circle at 12% 10%, rgba(34, 139, 230, 0.14), transparent 40%),
-        radial-gradient(circle at 88% 90%, rgba(184, 146, 70, 0.16), transparent 45%),
-        linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3));
+        radial-gradient(circle at 20% 0%, rgba(255, 248, 230, 0.45), transparent 45%),
+        radial-gradient(circle at 80% 100%, rgba(168, 140, 96, 0.2), transparent 45%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      line-height: 1.5;
     }
 
-    /* Subtle Geometric Ring Backdrop */
-    body::before {
-      content: "";
-      position: fixed;
-      width: 520px;
-      height: 520px;
-      border-radius: 50%;
-      border: 1px solid rgba(184, 146, 70, 0.22);
-      box-shadow: 0 0 0 42px rgba(34, 139, 230, 0.03);
+    /* Main Victorian Folio Card with Brown Paper Texture */
+    .card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 480px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 247, 232, 0.28), rgba(92, 64, 34, 0.18) 100%),
+        linear-gradient(160deg, var(--paper-light) 0%, var(--paper-base) 52%, var(--paper-dark) 100%);
+      border: 1px solid var(--border-outer);
+      outline: 1px solid var(--border-inner);
+      outline-offset: -8px;
+      border-radius: 4px;
+      padding: 38px 30px 30px;
+      box-shadow:
+        0 20px 44px rgba(56, 39, 24, 0.2),
+        0 3px 10px rgba(84, 58, 32, 0.14),
+        inset 0 0 28px rgba(96, 66, 34, 0.16);
+    }
+
+    /* Canvas-backed Kraft Grain Layer */
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
+      opacity: 0.42;
+      mix-blend-mode: multiply;
       z-index: 0;
     }
 
-    /* Floating Music Toggle */
-    .music-pill {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 20;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 13px;
-      border-radius: 6px;
-      border: 1px solid var(--gold-light);
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: var(--ink-main);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(29, 36, 51, 0.08);
-      transition: all 0.2s ease;
-    }
-
-    .music-pill:hover {
-      border-color: var(--gold);
-      transform: translateY(-1px);
-    }
-
-    .music-pill.playing {
-      background: var(--azure);
-      border-color: var(--azure);
-      color: #ffffff;
-    }
-
-    /* Main Dossier Sheet */
-    .card {
+    .card > *:not(.paper-grain) {
       position: relative;
       z-index: 1;
-      width: 100%;
-      max-width: 465px;
-      background: var(--panel-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--gold-light);
-      border-top: 3px solid var(--gold);
-      border-radius: 14px;
-      padding: 26px 24px 24px;
-      box-shadow:
-        0 20px 45px rgba(29, 36, 51, 0.10),
-        0 2px 8px rgba(184, 146, 70, 0.12);
     }
 
-    /* Top Profile Header */
+    /* Vertical Profile Header */
     .profile-top {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 16px;
-      text-align: left;
+      text-align: center;
+      gap: 10px;
     }
 
     .avatar-wrap {
       position: relative;
-      flex-shrink: 0;
-      width: 92px;
-      height: 92px;
+      width: 112px;
+      height: 112px;
+      margin-bottom: 8px;
     }
 
-    .avatar-ring {
+    .avatar-frame {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      padding: 2.5px;
-      background: linear-gradient(135deg, var(--gold), var(--azure));
+      padding: 4px;
+      background: var(--box-bg);
+      border: 1px solid var(--rose-soft);
+      box-shadow: 0 6px 18px rgba(68, 43, 36, 0.18);
       overflow: hidden;
-      box-shadow: 0 6px 18px rgba(34, 139, 230, 0.18);
     }
 
     .avatar {
@@ -148,131 +124,117 @@
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      object-position: 42% 16%;
-      transform: scale(1.12);
-      background: #e9eff8;
+      object-position: center 22%;
+      display: block;
+      background: #eadbc6;
     }
 
-    .status-pill {
+    .status-note {
       position: absolute;
-      bottom: -5px;
+      bottom: -10px;
       left: 50%;
       transform: translateX(-50%);
       white-space: nowrap;
-      background: #ffffff;
-      border: 1px solid var(--gold-light);
-      border-radius: 999px;
-      padding: 1px 9px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
-      font-weight: 600;
-      color: var(--gold);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      background: var(--box-hover);
+      border: 1px solid var(--border-outer);
+      padding: 1px 12px;
+      font-style: italic;
+      font-size: 0.78rem;
+      color: var(--rose-accent);
+      box-shadow: 0 2px 6px rgba(44, 30, 40, 0.1);
     }
 
-    .identity {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .resonator-badge {
-      display: inline-flex;
+    .badge-row {
+      display: flex;
+      justify-content: center;
       align-items: center;
-      gap: 6px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.67rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--azure);
-      background: var(--azure-tint);
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-bottom: 5px;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 0.85rem;
+      letter-spacing: 0.6px;
+      color: var(--ink-sub);
+      font-variant: small-caps;
+    }
+
+    .badge-sep {
+      color: var(--rose-accent);
+      font-size: 0.7rem;
     }
 
     h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.42rem;
-      font-weight: 800;
-      letter-spacing: -0.3px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.15rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
       color: var(--ink-main);
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .sub-info {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.96rem;
+      font-style: italic;
       color: var(--ink-sub);
-      margin-top: 4px;
     }
 
-    .tagline {
-      margin-top: 16px;
-      padding: 11px 14px;
-      background: var(--panel-sub);
-      border-left: 2.5px solid var(--azure);
-      border-radius: 0 8px 8px 0;
-      font-size: 0.88rem;
-      line-height: 1.55;
-      color: var(--ink-main);
-      text-align: left;
-    }
-
-    /* Hairline Gold Divider */
+    /* Ornamental Section Dividers */
     .divider {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin: 18px 0 14px;
+      justify-content: center;
+      gap: 10px;
+      margin: 26px 0 14px;
     }
 
-    .divider-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--gold);
-      white-space: nowrap;
-    }
-
+    .divider::before,
     .divider::after {
       content: "";
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, var(--gold-light), transparent);
+      background: linear-gradient(90deg, transparent, var(--border-outer), transparent);
     }
 
-    /* Tags */
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      background: #ffffff;
-      color: var(--ink-main);
-      border: 1px solid #dce4f0;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
+    .divider-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.92rem;
       font-weight: 600;
-      transition: all 0.18s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--rose-accent);
+      white-space: nowrap;
     }
 
-    .tag:hover {
-      border-color: var(--azure);
-      background: var(--azure-tint);
-      color: var(--azure);
+    /* Text Boxes for Languages & Hyperfixations */
+    .info-box {
+      background: var(--box-bg);
+      border: 1px solid var(--border-inner);
+      border-left: 2.5px solid var(--rose-soft);
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      text-align: left;
+      backdrop-filter: blur(2px);
     }
 
-    /* Indexed Project Rows */
+    .info-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--rose-accent);
+      margin-bottom: 4px;
+    }
+
+    .info-text {
+      font-size: 0.96rem;
+      color: var(--ink-main);
+      line-height: 1.55;
+    }
+
+    /* Projects */
     .projects {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .project-btn {
@@ -280,29 +242,27 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      background: #ffffff;
-      border: 1px solid #e2e8f2;
-      border-radius: 8px;
-      padding: 10px 14px;
+      background: var(--box-bg);
+      border: 1px solid var(--border-inner);
+      padding: 11px 15px;
       color: var(--ink-main);
-      transition: all 0.18s ease;
+      transition: all 0.2s ease;
       text-align: left;
     }
 
     .project-btn:hover {
-      border-color: var(--gold);
-      background: var(--gold-tint);
-      transform: translateX(3px);
+      border-color: var(--rose-accent);
+      background: var(--box-hover);
+      box-shadow: inset 3px 0 0 var(--rose-accent);
     }
 
     .project-index {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--gold);
-      background: var(--gold-tint);
-      padding: 4px 7px;
-      border-radius: 5px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--rose-accent);
+      min-width: 24px;
     }
 
     .project-info {
@@ -310,28 +270,28 @@
     }
 
     .project-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 1.08rem;
       color: var(--ink-main);
     }
 
     .project-desc {
-      font-size: 0.78rem;
+      font-size: 0.9rem;
       color: var(--ink-sub);
-      margin-top: 1px;
     }
 
     .project-arrow {
-      color: var(--ink-sub);
-      font-size: 0.82rem;
+      color: var(--rose-accent);
+      font-size: 0.78rem;
     }
 
     /* BYF Box */
     .byf-box {
-      background: var(--azure-bg);
-      border: 1px solid var(--azure-border);
-      border-radius: 8px;
-      padding: 12px 14px;
+      background: var(--box-bg);
+      border: 1px solid var(--border-inner);
+      border-left: 2.5px solid var(--lilac-ink);
+      padding: 13px 16px;
       text-align: left;
     }
 
@@ -339,25 +299,24 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 0.82rem;
-      line-height: 1.45;
+      gap: 6px;
+      font-size: 0.95rem;
+      line-height: 1.48;
       color: var(--ink-main);
-      font-weight: 500;
     }
 
     .byf-list li::before {
-      content: "✦ ";
-      color: var(--azure);
-      font-size: 0.75rem;
+      content: "❦ ";
+      color: var(--lilac-ink);
+      font-size: 0.85rem;
     }
 
     /* DNI Box */
     .dni-box {
-      background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
-      border-radius: 8px;
-      padding: 12px 14px;
+      background: var(--box-bg);
+      border: 1px solid var(--border-inner);
+      border-left: 2.5px solid var(--rose-accent);
+      padding: 13px 16px;
       text-align: left;
     }
 
@@ -365,59 +324,58 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 0.82rem;
-      line-height: 1.45;
-      color: var(--danger-ink);
-      font-weight: 500;
+      gap: 6px;
+      font-size: 0.95rem;
+      line-height: 1.48;
+      color: var(--ink-main);
     }
 
     .dni-list li::before {
       content: "— ";
+      color: var(--rose-accent);
       font-weight: 700;
     }
 
     /* Social Bar */
     .socials {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid #e6ecf5;
+      gap: 10px;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-inner);
     }
 
     .social-hint {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.74rem;
       color: var(--ink-sub);
     }
 
     .social-icons {
       display: flex;
-      gap: 8px;
+      gap: 12px;
     }
 
     .social-link {
       width: 36px;
       height: 36px;
-      border-radius: 8px;
-      background: #ffffff;
-      border: 1px solid #dce4f0;
+      border: 1px solid var(--border-outer);
+      background: var(--box-bg);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--ink-main);
-      font-size: 0.98rem;
+      color: var(--rose-accent);
+      font-size: 0.95rem;
       text-decoration: none;
-      transition: all 0.18s ease;
+      transition: all 0.2s ease;
     }
 
     .social-link:hover {
-      border-color: var(--azure);
-      background: var(--azure);
-      color: #ffffff;
-      transform: translateY(-2px);
+      background: var(--rose-accent);
+      border-color: var(--rose-accent);
+      color: #fdf6fa;
     }
 
     /* Toast */
@@ -426,112 +384,98 @@
       bottom: 20px;
       z-index: 30;
       background: var(--ink-main);
-      color: #ffffff;
-      font-family: 'JetBrains Mono', monospace;
-      padding: 8px 15px;
-      border-radius: 6px;
-      font-size: 0.78rem;
+      color: #fdf6fa;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-style: italic;
+      padding: 8px 18px;
+      border: 1px solid var(--rose-soft);
+      font-size: 0.95rem;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
-      box-shadow: 0 8px 20px rgba(29, 36, 51, 0.2);
+      box-shadow: 0 8px 20px rgba(44, 30, 40, 0.22);
     }
 
     .toast.show {
       opacity: 1;
     }
-
-    @media (max-width: 400px) {
-      .profile-top {
-        flex-direction: column;
-        text-align: center;
-      }
-      .socials {
-        flex-direction: column;
-        gap: 10px;
-      }
-    }
   </style>
 </head>
 <body>
 
-  <audio id="bgm" src="./bgm.mp3" loop preload="auto"></audio>
-
-  <button id="musicBtn" class="music-pill" type="button" aria-label="Toggle background music">
-    <i id="musicIcon" class="fa-solid fa-volume-xmark"></i>
-    <span id="musicLabel">BGM: OFF</span>
-  </button>
-
   <main class="card">
-    <!-- 1. RESONATOR HEADER -->
+    <canvas id="paperGrain" class="paper-grain" aria-hidden="true"></canvas>
+
+    <!-- 1. VERTICAL PROFILE HEADER -->
     <div class="profile-top">
       <div class="avatar-wrap">
-        <div class="avatar-ring">
+        <div class="avatar-frame">
           <img
             class="avatar"
-            src="https://github.com/lunlunlunsahur777/lunlunlunsahur777.github.io/blob/main/galbrena%20(wuthering_waves)%20drawn%20by%20gi_ra1%20-%209023a6cb9158ef0c64c9ce6f270d5073.jpg?raw=true"
-            alt="neu avatar"
+            src="https://github.com/lunaruuxo/lunaruuxo.github.io/blob/main/firtho%20pfp.png?raw=true"
+            alt="neu portrait"
           />
         </div>
-        <span class="status-pill">train watching</span>
+        <span class="status-note">train watching</span>
       </div>
 
-      <div class="identity">
-        <div class="resonator-badge">✦ Resonator // Lv. 16</div>
-        <h1>neu · 聖奈 · luna</h1>
-        <div class="sub-info">any/all (pref: she/he) • TH 🇹🇭</div>
+      <div class="badge-row">
+        <span>Age 16</span>
+        <span class="badge-sep">✦</span>
+        <span>INFP 6w7</span>
       </div>
+
+      <h1>neu · 聖奈 · lunaru</h1>
+      <div class="sub-info">any/all (pref: she/he) &nbsp;·&nbsp; Thailand 🇹🇭</div>
     </div>
 
-    <p class="tagline">
-      making noise pollutions in FL Studio, fucking around with Python &amp; audio gear, and surviving life one train ride at a time &lt;3
-    </p>
+    <!-- 2. LANGUAGES & HYPERFIXATIONS (TEXT BOXES) -->
+    <div class="divider"><span class="divider-title">Languages &amp; shit-</span></div>
 
-    <!-- 2. LANGUAGES & INTERESTS -->
-    <div class="divider"><span class="divider-title">Languages &amp; Interests</span></div>
-    <div class="tags">
-      <span class="tag">EN / TH</span>
-      <span class="tag">日本語 (learning) (not even n5 please be kind RAHSFHFG)</span>
-      <span class="tag">中文 (survived China once)</span>
-      <span class="tag">FL Studio</span>
-      <span class="tag">J-Core</span>
-      <span class="tag">HARDCORE TANO*C</span>
-      <span class="tag">Moe Shop</span>
-      <span class="tag">Future Funk</span>
-      <span class="tag">Electronic Music</span>
-      <span class="tag">City Pop</span>
-      <span class="tag">Mandopop</span>
-      <span class="tag">IEMs</span>
-      <span class="tag">Audio</span>
-      <span class="tag">Trains</span>
-      <span class="tag">Aviation</span>
-      <span class="tag">WuWa</span>
-      <span class="tag">Assetto Corsa</span>
+    <div class="info-box">
+      <div class="info-label">Languages</div>
+      <p class="info-text">
+        English &amp; Thai &nbsp;·&nbsp; 日本語 (learning — not even N5, do kindly be gentle RAHSFHFG) &nbsp;·&nbsp; 中文 (survived China once)
+      </p>
+    </div>
+
+    <div class="info-box">
+      <div class="info-label">Music</div>
+      <p class="info-text">
+        FL Studio, J-Core, HARDCORE TANO*C, Moe Shop, Future Funk, Electronic Music, City Pop, Mandopop, IEMs &amp; Audio
+      </p>
+    </div>
+
+    <div class="info-box">
+      <div class="info-label">Transport &amp; shits</div>
+      <p class="info-text">
+        Railways &amp; Trains, Aviation, Wuthering Waves, Silver Palace, Assetto Corsa
+      </p>
     </div>
 
     <!-- 3. PROJECTS -->
-    <div class="divider"><span class="divider-title">Projects</span></div>
+    <div class="divider"><span class="divider-title">Selected Works</span></div>
     <div class="projects">
-      <a class="project-btn" href="https://github.com/lunlunlunsahur777/ezBooru" target="_blank">
-        <span class="project-index">01</span>
+      <a class="project-btn" href="https://github.com/lunaruuxo/ezBooru" target="_blank">
+        <span class="project-index">i.</span>
         <div class="project-info">
           <div class="project-title">ezBooru</div>
-          <div class="project-desc">Desktop Booru client built in Python</div>
+          <div class="project-desc">Desktop Booru client written in Python</div>
         </div>
         <i class="fa-solid fa-arrow-up-right-from-square project-arrow"></i>
       </a>
 
-      <a class="project-btn" href="https://github.com/lunlunlunsahur777/StaySafeDiscordBot" target="_blank">
-        <span class="project-index">02</span>
+      <a class="project-btn" href="https://github.com/lunaruuxo/StaySafeDiscordBot" target="_blank">
+        <span class="project-index">ii.</span>
         <div class="project-info">
           <div class="project-title">StaySafeBot</div>
-          <div class="project-desc">Gemini-powered Discord bot</div>
+          <div class="project-desc">Gemini-powered Discord companion bot</div>
         </div>
         <i class="fa-solid fa-arrow-up-right-from-square project-arrow"></i>
       </a>
 
-      <a class="project-btn" href="https://github.com/lunlunlunsahur777/Hand-mouse" target="_blank">
-        <span class="project-index">03</span>
+      <a class="project-btn" href="https://github.com/lunaruuxo/Hand-mouse" target="_blank">
+        <span class="project-index">iii.</span>
         <div class="project-info">
           <div class="project-title">Hand-mouse</div>
           <div class="project-desc">Hand-tracking cursor &amp; gesture control utility</div>
@@ -539,11 +483,11 @@
         <i class="fa-solid fa-arrow-up-right-from-square project-arrow"></i>
       </a>
 
-      <a class="project-btn" href="https://github.com/lunlunlunsahur777/ezymusicbot" target="_blank">
-        <span class="project-index">04</span>
+      <a class="project-btn" href="https://github.com/lunaruuxo/ezymusicbot" target="_blank">
+        <span class="project-index">iv.</span>
         <div class="project-info">
           <div class="project-title">ezymusicbot</div>
-          <div class="project-desc">Silly Discord music bot (i made this at 3am don't judge)</div>
+          <div class="project-desc">A rather silly Discord music bot (crafted at 3 a.m., kindly refrain from judging)</div>
         </div>
         <i class="fa-solid fa-arrow-up-right-from-square project-arrow"></i>
       </a>
@@ -553,22 +497,24 @@
     <div class="divider"><span class="divider-title">Before You Follow</span></div>
     <div class="byf-box">
       <ul class="byf-list">
-        <li>i have Tourette's</li>
-        <li>i yap a lot and send random vids about trains &amp; WuWa</li>
-        <li>i'm pretty shy at first, but i don't bite! be kind to me and i'll be kind to you</li>
-        <li>mostly busy with school, so replies might be a bit slow sometimes</li>
+        <li>I have Tourette's syndrome</li>
+        <li>I do tend to yap on about various things</li>
+        <li>I am scared of so many stufffffffffff so i guess i likely have anxiety <em>(undiagnosed)</em> — though I shall grow more comfortable once we are acquainted!</li>
+        <li>I am rather shy at first, yet I shan't bite (holy advanced englush); treat me kindly and I shall return the favour *sips tea*</li>
+        <li>Largely occupied with school, so replies may occasionally be delayed</li>
+        <li>And lastly, i dont talk like this lmao-</li>
       </ul>
     </div>
 
     <!-- 5. DNI -->
-    <div class="divider"><span class="divider-title">Do Not Interact</span></div>
+    <div class="divider"><span class="divider-title">Kindly Do Not Interact</span></div>
     <div class="dni-box">
       <ul class="dni-list">
-        <li>anyone looking to fuck, ERP, or sexually harass me (instant block)</li>
-        <li>ragebaiters or people just trying to start drama</li>
-        <li>racist, sexist, homophobic, transphobic, or general bigots</li>
-        <li>bullies or people who make fun of disabilities or Tourette's</li>
-        <li>people who make fun of or judge my personality / interests</li>
+        <li>Anyone seeking to FUCK, ERP, or sexually harass me (immediate block!!!!!!!!!)</li>
+        <li>Ragebaiters or those merely looking to stir drama</li>
+        <li>Racist, sexist, homophobic, transphobic, or otherwise bigoted individuals</li>
+        <li>Bullies or those who mock disabilities or Tourette's</li>
+        <li>Those who ridicule or judge my personality or interests</li>
       </ul>
     </div>
 
@@ -576,7 +522,7 @@
     <div class="socials">
       <span class="social-hint">discord: @justneu.m3u</span>
       <div class="social-icons">
-        <a class="social-link" href="https://github.com/lunlunlunsahur777" target="_blank" title="GitHub">
+        <a class="social-link" href="https://github.com/lunaruuxo" target="_blank" title="GitHub">
           <i class="fa-brands fa-github"></i>
         </a>
         <a class="social-link" href="#" onclick="copyDiscord('justneu.m3u'); return false;" title="Copy Discord Handle">
@@ -585,9 +531,6 @@
         <a class="social-link" href="https://www.youtube.com/@nuneunop" target="_blank" title="YouTube">
           <i class="fa-brands fa-youtube"></i>
         </a>
-        <a class="social-link" href="https://music.apple.com/profile/lunlunlunsahur777" target="_blank" title="Apple Music">
-          <i class="fa-solid fa-music"></i>
-        </a>
       </div>
     </div>
   </main>
@@ -595,49 +538,57 @@
   <div id="toast" class="toast">Copied @justneu.m3u</div>
 
   <script>
-    const bgm = document.getElementById('bgm');
-    const musicBtn = document.getElementById('musicBtn');
-    const musicIcon = document.getElementById('musicIcon');
-    const musicLabel = document.getElementById('musicLabel');
+    // Render subtle brown-paper & fibre grain across the card
+    (function renderPaperGrain() {
+      const canvas = document.getElementById('paperGrain');
+      const card = canvas && canvas.parentElement;
+      if (!canvas || !card) return;
 
-    bgm.volume = 0.25;
-    let userPaused = false;
+      const tile = document.createElement('canvas');
+      tile.width = 180;
+      tile.height = 180;
+      const tctx = tile.getContext('2d');
+      const img = tctx.createImageData(tile.width, tile.height);
+      const data = img.data;
 
-    function syncMusicUI() {
-      const isPlaying = !bgm.paused;
-      musicBtn.classList.toggle('playing', isPlaying);
-      musicIcon.className = isPlaying ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
-      musicLabel.textContent = isPlaying ? 'BGM: ON' : 'BGM: OFF';
-    }
-
-    async function tryPlayBgm() {
-      if (userPaused) return;
-      try {
-        await bgm.play();
-        syncMusicUI();
-      } catch (_) {
-        syncMusicUI();
+      for (let i = 0; i < data.length; i += 4) {
+        const n = Math.random();
+        const shade = n > 0.5 ? 235 : 95;
+        data[i] = shade;
+        data[i + 1] = Math.round(shade * 0.86);
+        data[i + 2] = Math.round(shade * 0.72);
+        data[i + 3] = Math.floor(Math.abs(n - 0.5) * 95);
       }
-    }
+      tctx.putImageData(img, 0, 0);
 
-    musicBtn.addEventListener('click', async (e) => {
-      e.stopPropagation();
-      if (bgm.paused) {
-        userPaused = false;
-        await tryPlayBgm();
-      } else {
-        userPaused = true;
-        bgm.pause();
-        syncMusicUI();
+      // Tiny paper fibres
+      tctx.strokeStyle = 'rgba(110, 78, 46, 0.16)';
+      tctx.lineWidth = 0.8;
+      for (let i = 0; i < 48; i++) {
+        const x = Math.random() * tile.width;
+        const y = Math.random() * tile.height;
+        const angle = Math.random() * Math.PI * 2;
+        const len = 4 + Math.random() * 10;
+        tctx.beginPath();
+        tctx.moveTo(x, y);
+        tctx.lineTo(x + Math.cos(angle) * len, y + Math.sin(angle) * len);
+        tctx.stroke();
       }
-    });
 
-    window.addEventListener('DOMContentLoaded', tryPlayBgm);
-    document.addEventListener('pointerdown', () => {
-      if (bgm.paused && !userPaused) {
-        tryPlayBgm();
+      const ctx = canvas.getContext('2d');
+      function draw() {
+        canvas.width = card.clientWidth;
+        canvas.height = card.clientHeight;
+        const pattern = ctx.createPattern(tile, 'repeat');
+        if (pattern) {
+          ctx.fillStyle = pattern;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
       }
-    }, { once: true });
+
+      draw();
+      window.addEventListener('resize', draw);
+    })();
 
     function copyDiscord(username) {
       navigator.clipboard.writeText(username);
